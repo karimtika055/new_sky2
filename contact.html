@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+     <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>تواصل معي | New Sky</title>
+
+          <!-- Font Awesome للأيقونات -->
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+          <style>
+               * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+               }
+
+               body {
+                    background: #f0f2f5;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    min-height: 100vh;
+                    padding: 20px;
+               }
+
+               .contact-wrapper {
+                    width: 100%;
+                    max-width: 1100px;
+                    background: #fff;
+                    display: grid;
+                    grid-template-columns: 40% 60%;
+                    border-radius: 20px;
+                    overflow: hidden;
+                    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+               }
+
+               /* الجزء الجانبي */
+               .contact-sidebar {
+                    background: #1a1a2e;
+                    color: #fff;
+                    padding: 40px;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+               }
+
+               .contact-sidebar h2 {
+                    color: #4db8ff;
+                    font-size: 2rem;
+                    margin-bottom: 20px;
+               }
+
+               .info-details div {
+                    display: flex;
+                    align-items: center;
+                    margin-bottom: 20px;
+               }
+
+               .info-details span {
+                    font-size: 1.2rem;
+                    margin-left: 15px;
+               }
+
+               /* تنسيق الأيقونات أسفل الفورم */
+               .social-container {
+                    display: flex;
+                    gap: 15px;
+                    margin-top: 25px;
+                    justify-content: center;
+               }
+
+               .social-container a {
+                    text-decoration: none;
+                    font-size: 24px;
+                    color: #555;
+                    transition: 0.3s;
+               }
+
+               .social-container a:hover {
+                    transform: scale(1.2);
+               }
+
+               .facebook:hover {
+                    color: #1877F2;
+               }
+
+               .whatsapp:hover {
+                    color: #25D366;
+               }
+
+               .linkedin:hover {
+                    color: #0077b5;
+               }
+
+               .github:hover {
+                    color: #333;
+               }
+
+               /* جزء الفورم */
+               .contact-main {
+                    padding: 50px;
+                    background: #fff;
+               }
+
+               .form-control {
+                    width: 100%;
+                    padding: 12px;
+                    margin-bottom: 15px;
+                    border: 2px solid #e1e1e1;
+                    border-radius: 10px;
+                    outline: none;
+                    transition: 0.3s;
+               }
+
+               .form-control:focus {
+                    border-color: #4db8ff;
+               }
+
+               .btn-send {
+                    background: #1a1a2e;
+                    color: #fff;
+                    padding: 15px;
+                    border: none;
+                    border-radius: 10px;
+                    font-weight: bold;
+                    cursor: pointer;
+                    width: 100%;
+                    transition: 0.3s;
+               }
+
+               .btn-send:hover {
+                    background: #4db8ff;
+                    box-shadow: 0 5px 15px rgba(77, 184, 255, 0.3);
+               }
+
+               @@media (max-width: 850px) {
+                    .contact-wrapper {
+                         grid-template-columns: 1fr;
+                    }
+               }
+          </style>
+     </head>
+
+     <body>
+
+          <div class="contact-wrapper">
+               <div class="contact-sidebar">
+                    <div>
+                         <h2>لنعمل معاً</h2>
+                         <p>سواء كنت ترغب في بناء تطبيق جديد، أو لديك استفسار برمجى، لا تتردد في مراسلتي.</p>
+                         <div class="info-details">
+                              <div><span>📍</span>
+                                   <p>القاهرة، مصر</p>
+                              </div>
+                              <div><span>✉️</span>
+                                   <p>karimtika055@gmail.com</p>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+
+               <div class="contact-main">
+                    <form asp-controller="Home" asp-action="SendMessage" method="post">
+                         <input name="FullName" placeholder="اسمك بالكامل" required class="form-control" />
+                         <input name="Email" placeholder="بريدك الإلكتروني" type="email" required
+                              class="form-control" />
+                         <input name="Subject" placeholder="الموضوع" required class="form-control" />
+                         <textarea name="Message" placeholder="اكتب رسالتك هنا" rows="4" required
+                              class="form-control"></textarea>
+                         <button type="submit" class="btn-send">إرسال الآن</button>
+                    </form>
+
+                    <!-- الأيقونات بشكل نظيف -->
+                    <div class="social-container">
+                         <a href="#" class="facebook"><i class="fab fa-facebook-f"></i></a>
+                         <a href="https://wa.me/201024057269" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+                         <a href="#" class="linkedin"><i class="fab fa-linkedin-in"></i></a>
+                         <a href="#" class="github"><i class="fab fa-github"></i></a>
+                    </div>
+               </div>
+          </div>
+
+     </body>
+
+</html>
